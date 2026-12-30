@@ -1,9 +1,15 @@
+import express from "express";
 import { fileURLToPath } from "node:url";
 import { createApp } from "./app.js";
 
 const dosya = fileURLToPath(new URL("./gorevler.json", import.meta.url));
+const arayuz = fileURLToPath(new URL("./dist", import.meta.url));
+const port = process.env.PORT || 3001;
 
-createApp(dosya).listen(3001, "127.0.0.1", (hata) => {
+const app = createApp(dosya);
+app.use(express.static(arayuz)); // derlenmiş React arayüzü
+
+app.listen(port, "0.0.0.0", (hata) => {
   if (hata) throw hata;
-  console.log("Sunucu çalışıyor: http://127.0.0.1:3001");
+  console.log("Sunucu çalışıyor, port: " + port);
 });
